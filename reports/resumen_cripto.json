@@ -1,0 +1,67 @@
+{
+  "proyecto": "gestor-cifrado-archivos-aes",
+  "ejecutado_utc": "2026-12-17T21:44:07.300971+00:00",
+  "primitivas": {
+    "cifrado_aead": "AES-256-GCM",
+    "kdf": "Scrypt",
+    "scrypt_log_n": 15,
+    "scrypt_n": 32768,
+    "scrypt_r": 8,
+    "scrypt_p": 1,
+    "tamano_sal_bytes": 16,
+    "tamano_nonce_bytes": 12,
+    "tamano_tag_gcm_bytes": 16,
+    "manifiesto_integridad": "HMAC-SHA256"
+  },
+  "archivo_sintetico": {
+    "nombre": "libro_bancario_sintetico.csv",
+    "registros": 500,
+    "tamano_original_bytes": 46708,
+    "tamano_cifrado_bytes": 46822,
+    "sobrecarga_contenedor_bytes": 114,
+    "sha256_original": "ec0aeb93a253c51f65a98b5c2faf4118ba1b7faaa1a78f28d9fd70c1e25fdd72",
+    "sha256_recuperado": "ec0aeb93a253c51f65a98b5c2faf4118ba1b7faaa1a78f28d9fd70c1e25fdd72",
+    "tiempo_cifrado_ms": 145.4,
+    "tiempo_descifrado_ms": 144.59
+  },
+  "inspeccion_cabecera": {
+    "magic": "AENC",
+    "format_version": 1,
+    "cipher": "AES-256-GCM",
+    "kdf": "Scrypt",
+    "scrypt_log_n": 15,
+    "scrypt_n": 32768,
+    "scrypt_r": 8,
+    "scrypt_p": 1,
+    "salt_hex": "3aea2b98ac8cfce0dcbf97dc8aa64a5a",
+    "nonce_hex": "c64d6c1faaa56f7d6247f947",
+    "aad_length": 62,
+    "aad_text": "{\"filename\":\"libro_bancario_sintetico.csv\",\"format\":\"AENC-v1\"}",
+    "header_total_bytes": 98,
+    "ciphertext_bytes": 46708,
+    "auth_tag_bytes": 16,
+    "total_envelope_bytes": 46822
+  },
+  "verificaciones_seguridad": {
+    "coincidencia_sha256_ida_vuelta": true,
+    "rechazo_alteracion_1bit_ciphertext": true,
+    "rechazo_alteracion_1bit_cabecera_aad": true,
+    "rechazo_contrasena_incorrecta": true,
+    "unicidad_sal_y_nonce_mismo_plaintext": true,
+    "manifiesto_hmac_valido": true,
+    "manifiesto_hmac_rechaza_alteracion": true,
+    "benchmark_1mib_integro": true
+  },
+  "benchmark_1mib": {
+    "tamano_payload_bytes": 1048576,
+    "scrypt_kdf_ms": 135.73,
+    "aes_gcm_cifrado_ms": 0.89,
+    "aes_gcm_descifrado_ms": 0.59,
+    "aes_gcm_cifrado_mb_s": 1126.0,
+    "aes_gcm_descifrado_mb_s": 1707.65,
+    "end_to_end_cifrado_ms": 134.31,
+    "end_to_end_descifrado_ms": 140.14,
+    "end_to_end_cifrado_mb_s": 7.45,
+    "end_to_end_descifrado_mb_s": 7.14
+  }
+}

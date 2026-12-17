@@ -1,0 +1,41 @@
+"""Motor criptográfico autenticado AES-256-GCM + Scrypt para protección de archivos."""
+
+from src.crypto_engine import (
+    AuthenticationTamperError,
+    CryptoEnvelopeError,
+    DEFAULT_SCRYPT_LOG_N,
+    FORMAT_VERSION,
+    GCM_TAG_SIZE,
+    InvalidFormatError,
+    MAGIC_HEADER,
+    NONCE_SIZE,
+    SALT_SIZE,
+    TEST_SCRYPT_LOG_N,
+    decrypt_bytes,
+    decrypt_file,
+    encrypt_bytes,
+    encrypt_file,
+    inspect_envelope,
+    sign_manifest,
+    verify_hmac_manifest,
+)
+
+__all__ = [
+    "AuthenticationTamperError",
+    "CryptoEnvelopeError",
+    "DEFAULT_SCRYPT_LOG_N",
+    "FORMAT_VERSION",
+    "GCM_TAG_SIZE",
+    "InvalidFormatError",
+    "MAGIC_HEADER",
+    "NONCE_SIZE",
+    "SALT_SIZE",
+    "TEST_SCRYPT_LOG_N",
+    "decrypt_bytes",
+    "decrypt_file",
+    "encrypt_bytes",
+    "encrypt_file",
+    "inspect_envelope",
+    "sign_manifest",
+    "verify_hmac_manifest",
+]
